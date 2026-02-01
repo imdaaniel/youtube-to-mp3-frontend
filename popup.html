@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube to MP3 Converter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            width: 300px;
+        }
+        #downloadBtn {
+            width: 100%;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #FF0000;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        #downloadBtn:hover:not(:disabled) {
+            background-color: #CC0000;
+        }
+        #downloadBtn:disabled {
+            background-color: #CCCCCC;
+            cursor: not-allowed;
+        }
+        #statusMessage {
+            margin-top: 10px;
+            font-size: 14px;
+            display: none;
+        }
+        .error {
+            color: red;
+        }
+        .success {
+            color: green;
+        }
+        .info {
+            color: #0066cc;
+        }
+        #formatsContainer {
+            margin-top: 20px;
+            display: none;
+        }
+        #formatsTable {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        #formatsTable thead {
+            background-color: #f0f0f0;
+        }
+        #formatsTable th,
+        #formatsTable td {
+            padding: 8px;
+            text-align: left;
+            border: 1px solid #ddd;
+            font-size: 13px;
+        }
+        #formatsTable tbody tr {
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        #formatsTable tbody tr:hover {
+            background-color: #e8e8e8;
+        }
+        #loadingSpinner {
+            display: none;
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 13px;
+            color: #666;
+        }
+        .spinner {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #FF0000;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 8px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <button id="downloadBtn">Baixar audio</button>
+    <div id="statusMessage"></div>
+
+    <div id="formatsContainer">
+        <p style="margin: 0 0 8px 0; font-size: 13px; font-weight: bold;">Qualidades disponíveis:</p>
+        <div id="loadingSpinner">
+            <div class="spinner"></div>
+            Carregando qualidades...
+        </div>
+        <table id="formatsTable">
+            <thead>
+                <tr>
+                    <th>Qualidade</th>
+                    <th>Tamanho</th>
+                </tr>
+            </thead>
+            <tbody id="formatsTableBody"></tbody>
+        </table>
+    </div>
+
+    
+    <script src="config.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>

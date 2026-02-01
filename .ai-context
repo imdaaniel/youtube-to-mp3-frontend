@@ -1,0 +1,130 @@
+# Frontend Context - yt-to-mp3 Browser Extension
+
+## Objetivo
+Extensão de navegador que permite converter vídeos YouTube para MP3 diretamente da interface do navegador.
+
+## Tecnologia
+- **Tipo**: Extensão de navegador (Chrome/Chromium-based)
+- **Linguagem**: JavaScript + HTML + CSS
+- **Comunicação**: API HTTP com backend FastAPI
+
+## Estrutura
+
+```
+frontend/
+├── manifest.json          # Configuração da extensão (v3)
+├── popup.html             # Interface do usuário (janela popup)
+├── popup.js               # Lógica da interface popup
+└── config.js              # Configurações (URL da API, etc)
+```
+
+## Arquivos Detalhados
+
+### `manifest.json`
+Define as permissões e metadados da extensão:
+- Versão do Manifest (v3)
+- Ícones
+- Permissões (acesso ao DOM, tabs, etc)
+- Scripts de background
+- Action popup
+
+### `popup.html`
+Interface visual que aparece ao clicar no ícone da extensão:
+- Campo para URL do vídeo
+- Botão de "Converter"
+- Status/progresso
+- Link para download
+
+### `popup.js`
+Lógica da interface:
+- Captura URL da aba atual (se for YouTube)
+- Valida URL
+- Faz requisição POST para a API
+- Atualiza interface com status/progresso
+- Oferece link para download
+
+### `config.js`
+Configurações centralizadas:
+- URL base da API backend (ex: `http://localhost:8000`)
+- Endpoints utilizados
+- Timeouts
+- Constantes da extensão
+
+## Fluxo de Uso
+
+1. **Usuário abre YouTube** em uma aba
+2. **Clica no ícone da extensão** → popup.html abre
+3. **URL é auto-detectada** (popup.js extrai de window.location)
+4. **Usuário clica "Converter"**
+   - popup.js valida URL
+   - Envia POST para `{API_URL}/download`
+   - Recebe ID do download
+
+5. **Aguarda processamento**
+   - popup.js consulta status periodicamente
+   - Mostra progresso
+
+6. **Download pronto**
+   - Exibe link para download
+   - Usuário clica e baixa MP3
+
+## Padrões de Código
+
+### Comunicação com API
+```javascript
+async function downloadVideo(url) {
+    const response = await fetch(config.API_URL + '/download', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: url })
+    });
+    return response.json();
+}
+```
+
+### Atualizar UI
+```javascript
+function updateStatus(message, type = 'info') {
+    const statusEl = document.getElementById('status');
+    statusEl.textContent = message;
+    statusEl.className = `status ${type}`; // info, success, error
+}
+```
+
+### Detectar URL YouTube
+```javascript
+function extractYouTubeUrl() {
+    const url = window.location.href;
+    if (url.includes('youtube.com') || url.includes('youtu.be')) {
+        return url;
+    }
+    return null;
+}
+```
+
+## Considerações de Segurança
+
+- Validar URLs do lado do cliente
+- Nunca armazenar dados sensíveis em localStorage
+- Usar HTTPS ao comunicar com API
+- Verificar Content Security Policy no manifest.json
+
+## Testando Localmente
+
+1. Abra `chrome://extensions/`
+2. Ative "Modo de desenvolvedor"
+3. Clique "Carregar extensão não empacotada"
+4. Selecione a pasta `/frontend`
+5. Acesse YouTube e teste
+
+## Próximos Passos
+
+- Adicionar ícones para diferentes resoluções
+- Criar tela de opções (settings)
+- Suporte a múltiplos formatos (MP3, MP4, etc)
+- Sistema de histórico de conversões
+- Temas (light/dark mode)
+
+## Documentação
+- Consulte API em `/api/.ai-context`
+- Detalhes em `/docs/DEVELOPMENT_INSTRUCTIONS.md`
